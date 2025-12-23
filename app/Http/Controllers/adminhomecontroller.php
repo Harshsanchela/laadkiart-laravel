@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Models\modelcarts;
 use App\Models\User;
 // use Illuminate\Container\Attri\DB;
 use Illuminate\Http\Request;
@@ -16,7 +17,10 @@ class adminhomecontroller extends Controller
      */
     public function index()
     {
-       return view('admin.dashboard');
+        $totalUsers = User::count();
+        $pendingOrders = modelcarts::where('status', 'pending')->count();
+        $recentActivity = modelcarts::with('user')->latest()->take(5)->get();
+       return view('admin.dashboard',compact('totalUsers', 'pendingOrders','recentActivity'));
     }
 
     public function showusre(){

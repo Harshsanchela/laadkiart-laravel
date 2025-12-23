@@ -16,6 +16,10 @@ class modelcarts extends Model
         'quantity',
         'status'
     ];
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
    
 
 }

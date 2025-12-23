@@ -7,6 +7,7 @@ use App\Http\Controllers\categorycontroller;
 use App\Http\Controllers\homecontroller;
 use App\Http\Controllers\subcategorycontroller;
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\contactController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -25,7 +26,7 @@ Route::get('/logout', [homecontroller::class, 'logout'])->name('logout');
 // Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
 // Route::post('/cart/update/{id}', [CartController::class, 'update'])->name('cart.update');
 // Route::post('/cart/remove/{id}', [CartController::class, 'remove'])->name('cart.remove');
-Route::get('/cart/{id}', [CartController::class, 'index'])->name('cart.index');
+Route::get('/cart/{id}', [CartController::class, 'index']);
 // Action to add item to cart (POST request)
 // Route::post('/cart/add', [CartController::class, 'addToCart']);
 Route::post('/cart/add', [CartController::class, 'add']);
@@ -69,3 +70,5 @@ Route::post('/cart/remove', [CartController::class, 'remove'])->name('cart.remov
     // View Billing Information
     Route::get('/orders/billing/{user_id}', [CartOrderController::class, 'billing'])->name('admin.orders.billing');
 // });
+Route::get('/contact', [contactController::class, 'index'])->name('contact');
+Route::post('/contact', [ContactController::class, 'submit'])->name('contact.submit');

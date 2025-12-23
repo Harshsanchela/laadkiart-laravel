@@ -103,69 +103,48 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between items-center h-16">
 
-            <!-- Logo -->
             <a href="{{ url('/') }}" class="text-3xl font-bold text-indigo-600">
                 Laadki art
             </a>
 
-            <!-- Search -->
-            <div class="hidden md:flex flex-1 max-w-lg mx-4 lg:mx-10">
-                <form action="{{ url('/search') }}" method="GET" class="flex w-full">
-                    <input name="q" type="text" placeholder="Search products..."
-                           class="w-full border border-gray-300 rounded-l-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"/>
-                    <button type="submit"
-                            class="bg-indigo-600 text-white p-2 rounded-r-md hover:bg-indigo-700 transition duration-150">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                             xmlns="http://www.w3.org/2000/svg">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                        </svg>
-                    </button>
-                </form>
-            </div>
-
-            <!-- User + Cart -->
+            <div class="hidden md:flex flex-1 justify-center items-center">
+    <a href="{{ url('/contact') }}" 
+       class="px-6 py-2 bg-indigo-600 text-white font-medium text-sm rounded shadow-sm hover:bg-indigo-700 hover:shadow-md transition duration-150 ease-in-out">
+        Contact Us
+    </a>
+</div>
             <div class="flex items-center space-x-6">
-                <!-- User Info -->
+
                 @if(session('user'))
                     <div class="flex items-center space-x-2">
-                        <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor"
-                             viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                  d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-                        </svg>
+                        <i class="fa fa-user text-indigo-600"></i>
+
                         <span class="text-sm font-medium text-gray-700">
                             {{ session('user.email') }}
                         </span>
+
                         <a href="{{ route('logout') }}"
                            class="text-red-500 hover:text-red-700 text-sm font-semibold">
-                            (Logout)
+                            Logout
                         </a>
                     </div>
                 @else
-                    <a href="{{ url('/login') }}" class="text-gray-600 hover:text-indigo-600 block" aria-label="Account">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                             xmlns="http://www.w3.org/2000/svg">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                  d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-                        </svg>
+                    <a href="{{ url('/login') }}"
+                       class="text-gray-600 hover:text-indigo-600">
+                        <i class="fa fa-user text-xl"></i>
                     </a>
                 @endif
 
-                <!-- Cart -->
-                <a href="{{ url('/cart/'.session('user.id')) }}" class="text-gray-600 hover:text-indigo-600 relative" aria-label="Shopping Cart">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                         xmlns="http://www.w3.org/2000/svg">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                              d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0
-                              0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                <a href="{{ url('/cart/'.session('user.id')) }}" class="text-indigo-600 relative" aria-label="Shopping Cart">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
                     </svg>
-                    <span
-                        class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">
-                        {{ $cartCount ?? 0 }}
+                    <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-bold" id="cartCount">
+                        {{ count($cartItems ?? []) }}
                     </span>
                 </a>
             </div>
+
         </div>
     </div>
 </header>
